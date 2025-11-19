@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBro - Saúde do Homem</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div id="loginScreen">
+        <div class="login-box">
+            <div class="login-logo">
+                <h1>MindBro</h1>
+                <p>Cuide da sua saúde todo dia</p>
+            </div>
+            <div id="loginAlert"></div>
+           
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Usuário</label>
+                    <input type="text" id="loginUsername" placeholder="Digite seu usuário" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" placeholder="Digite sua senha" required>
+                    <span class="toggle-password" id="toggleLoginPass">👁️</span>
+                </div>
+                <button type="submit" class="btn">Entrar</button>
+            </form>
+
+
+            <div class="login-footer">
+                <p>Não tem conta? <a href="#" onclick="showRegisterForm()">Cadastre-se aqui</a></p>
+            </div>
+        </div>
+
+
+        <div id="registerBox" style="display: none;">
+            <div class="login-logo">
+                <h1>MindBro</h1>
+                <p>Crie sua conta</p>
+            </div>
+            <div id="registerAlert"></div>
+           
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Nome Completo</label>
+                    <input type="text" id="regName" placeholder="Digite seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="regUsername">Usuário</label>
+                    <input type="text" id="regUsername" placeholder="Escolha um usuário" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Senha</label>
+                    <input type="password" id="regPassword" placeholder="Mínimo 6 caracteres" required>
+                    <span class="toggle-password" id="toggleRegPass">👁️</span>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Telefone (opcional)</label>
+                    <input type="tel" id="regPhone" placeholder="(00) 00000-0000">
+                </div>
+                <div class="form-group">
+                    <label for="regBirthdate">Data de Nascimento</label>
+                    <input type="date" id="regBirthdate" required>
+                </div>
+                <button type="submit" class="btn">Cadastrar</button>
+            </form>
+
+
+            <div class="login-footer">
+                <p>Já tem conta? <a href="#" onclick="showLoginForm()">Faça login</a></p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="dashboard" class="dashboard-container">
+       
+        <div class="container">
+            <header>
+                <div class="logo">💪 Saúde do Macho Alpha</div>
+                <div class="user-info">
+                    <strong id="currentUserName"></strong>
+                    <span id="userEmail"></span>
+                </div>
+                <button onclick="logout()" class="btn-logout">Sair 🚪</button>
+            </header>
+
+
+            <div id="alertContainer"></div>
+
+
+            <div class="streak">
+                <h2 id="streakCount">0 dias</h2>
+                <p>Sequência de dias ativos! Continue assim meu brother! 🔥</p>
+            </div>
+
+
+            <div class="categories">
+                <a href="https://www.tuasaude.com/beneficios-da-atividade-fisica/" target="_blank" class="category-link">
+                    <div class="category-card" id="card-exercicio">
+                        <div class="icon">🏃‍♂️</div>
+                        <h3>Exercícios</h3>
+                        <p>Mantenha-se ativo, em busca do shape e de sua saúde, claro</p>
+                    </div>
+                </a>
+                <a href="https://crn8.org.br/nutricionista-alerta-sobre-a-importancia-da-hidratacao/" target="_blank" class="category-link">
+                    <div class="category-card" id="card-hidratacao">
+                        <div class="icon">💧</div>
+                        <h3>Hidratação</h3>
+                        <p>Beba água regularmente</p>
+                    </div>
+                </a>
+                <a href="https://labvw.com.br/exames-de-rotina-qual-a-importancia-e-quando-realiza-los/" target="_blank" class="category-link">
+                    <div class="category-card" id="card-exames">
+                        <div class="icon">🩺</div>
+                        <h3>Exames</h3>
+                        <p>Prevenção é o melhor remédio</p>
+                    </div>
+                </a>
+                <a href="https://brasilescola.uol.com.br/saude-na-escola/alimentacao-saudavel.htm" target="_blank" class="category-link">
+                    <div class="category-card" id="card-alimentacao">
+                        <div class="icon">🥗</div>
+                        <h3>Alimentação</h3>
+                        <p>Nutra seu corpo corretamente</p>
+                    </div>
+                </a>
+            </div>
+
+
+            <div class="section">
+                <h2> ➕ Criar Novo Lembrete </h2>
+                <form id="reminderForm">
+                    <div class="form-group">
+                        <label for="title">Título do Lembrete *</label>
+                        <input type="text" id="title" name="title" placeholder="Ex: Ir à academia" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Categoria *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Selecione...</option>
+                            <option value="exercicio">🏃‍♂️ Exercício</option>
+                            <option value="hidratacao">💧 Hidratação</option>
+                            <option value="exame">🩺 Exame</option>
+                            <option value="alimentacao">🥗 Alimentação</option>
+                            <option value="medicacao">💊 Medicação</option>
+                            <option value="suplementos">💪🏼 Suplementos</option>
+                            <option value="outro">📌 Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Horário *</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Descrição (opcional)</label>
+                        <textarea id="description" name="description" rows="3" placeholder="Detalhes adicionais..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Adicionar Lembrete</button>
+                </form>
+            </div>
+
+
+            <div class="section">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>📋 Meus Lembretes</h2>
+        <button class="btn-small" onclick="sortRemindersByTime()" style="background-color: #007bff; color: white;">
+            Ordenar por Horário ⏰
+        </button>
+    </div>
+    <ul class="reminder-list" id="reminderList">
+        <div class="empty-state">
+            <p>📭</p>
+            <p>Nenhum lembrete cadastrado ainda</p>
+        </div>
+    </ul>
+</div>
+
+
+            <div class="section">
+                <h2>💡 Dicas de Saúde Masculina</h2>
+                <div class="tips">
+                <div class="tip-card">
+                    <h4>🏋️ Exercite-se regularmente</h4>
+                    <p>Pelo menos 30 minutos de atividade física por dia ajudam a prevenir doenças cardiovasculares.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>🩺 Faça check-ups anuais</h4>
+                    <p>Homens acima de 40 devem fazer exames preventivos regulares, incluindo próstata e colesterol.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>🧠 Cuide da saúde mental</h4>
+                    <p>Não tenha vergonha de buscar ajuda profissional. Saúde mental é tão importante quanto a física.</p>
+                </div>
+                <div class="tip-card">
+                    <h4>💤 Durma bem</h4>
+                    <p>7-8 horas de sono por noite são essenciais para recuperação e produção hormonal.</p>
+                </div>
+            </div>
+        </div>
+
+            <div class="section">
+                <h2>ℹ️ Sobre Nosso Projeto</h2>
+               <div class="alert alert-info">
+                <p><strong>🤝 Equipe:</strong></p>
+                <p style="margin-top: 10px;">1. Douglas José Garcia Lima;</p>
+                <p>2. Guilherme Amaral de Azevedo; </p>
+                <p>3. Kelvin Gabriel Oliveira Santana;</p>
+                <p>4. Luis Felipe de Almeida Costa;</p>
+                <p>5. Nicolas Monteiro Ribeiro;</p>
+                <p>6. Otaviano da Silva Laranjeira;</p>
+                <p>7. Thiago de Jesus Santos;</p>
+                <p>8. Victor César Souza;</p>
+                <p>9. Victor Medeiros de Campos;</p>
+                <p>10. Vitório Augusto.</p>
+                <p style="margin-top: 10px;"><strong>🏫 Centro Universitário:</strong> Uninassau.</p>
+            </div>
+        </div>
+    </div> <script src="script.js"></script>
+</body>
+</html>
